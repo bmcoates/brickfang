@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brickfang jungle rampage</title>
-<meta name="claude:search" content="A 3D arcade action game in a toy-brick jungle. The player steers a giant brick snake ridden by the villain Baron Gongrave, gobbling villagers and panthers, smashing huts and dodging coconuts to grow longer. Eating a dragon egg turns the snake into a flying dragon that raids treehouses and shoots fireballs. Bright plastic greens with a red, yellow and black snake. Similar in genre to snake games and comic monster rampage games.">
+<meta name="claude:search" content="A 3D arcade action game in a toy-brick jungle. The player steers a giant brick snake ridden by the villain Baron Gongrave, gobbling villagers and panthers, smashing huts and dodging coconuts to grow longer. Eating a dragon egg turns the snake into a flying dragon that raids treehouses and shoots fireballs. Bright plastic greens with a red, yellow and black snake. Similar in genre to snake games and comic monster rampage games. The start screen shows the Hayes Coates Games Co logo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Titan+One&display=swap">
 <style>
 :root{--ink:#fff8e1;--deep:#0c3b2a;--red:#e2231a;--sun:#ffd21f;--plum:#5b2168}
@@ -36,7 +36,9 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .in{max-width:1100px;margin:auto;display:flex;gap:18px 40px;align-items:center;flex-wrap:wrap}
 .in>div{flex:1 1 320px}h1,h2{font-size:clamp(34px,6vw,52px)}.panel p{margin:8px 0 14px;max-width:60ch}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{font-weight:900;color:var(--sun)}dd{margin:0}
-@media(max-width:560px){#stats div{padding:4px 9px;font-size:13px}#stats .num{font-size:18px}#pads{gap:8px}#pads button{padding:10px 14px;font-size:16px}#map{width:92px;height:92px}#tools{top:118px}.panel p{margin:6px 0 10px}}
+#logo{position:fixed;left:16px;top:16px;display:flex;align-items:center;gap:12px;background:var(--deep);border-radius:12px;padding:10px 18px 10px 12px;box-shadow:0 5px 0 #06251a;pointer-events:none;font:400 24px/1.05 "Titan One",Nunito,sans-serif}
+#logo[hidden]{display:none}#logo svg{width:84px;height:auto;flex:none}#logo small{display:block;font:900 15px/1.3 Nunito,sans-serif;color:var(--sun)}
+@media(max-width:560px){#logo{left:12px;top:10px;padding:6px 13px 6px 8px;gap:9px;font-size:17px}#logo svg{width:50px}#logo small{font-size:13px}#stats div{padding:4px 9px;font-size:13px}#stats .num{font-size:18px}#pads{gap:8px}#pads button{padding:10px 14px;font-size:16px}#map{width:92px;height:92px}#tools{top:118px}.panel p{margin:6px 0 10px}}
 </style></head><body>
 <canvas id="view" aria-label="Brick jungle game view"></canvas>
 <div id="hud" hidden>
@@ -46,6 +48,19 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{font-wei
  <div id="banner" role="status"></div>
  <div id="meters"><div id="dbox" hidden>Dragon<div class="bar"><i id="dbar"></i></div></div>Lunge<div class="bar"><i id="bbar"></i></div><span id="glabel">Gong</span><div class="bar"><i id="gbar"></i></div></div>
  <div id="pads"><button id="boost">Lunge</button><button id="gong">Gong</button></div>
+</div>
+<div id="logo" role="img" aria-label="Hayes Coates Games Co">
+ <svg viewBox="0 0 120 92" aria-hidden="true">
+  <g fill="#ffd21f"><rect x="13" y="4" width="24" height="16" rx="4"/><rect x="48" y="4" width="24" height="16" rx="4"/><rect x="83" y="4" width="24" height="16" rx="4"/></g>
+  <g fill="#ffe97a"><rect x="13" y="4" width="24" height="5" rx="2.5"/><rect x="48" y="4" width="24" height="5" rx="2.5"/><rect x="83" y="4" width="24" height="5" rx="2.5"/></g>
+  <rect x="4" y="16" width="112" height="72" rx="8" fill="#b98a00"/><rect x="4" y="16" width="112" height="65" rx="8" fill="#ffd21f"/>
+  <path d="M20 28v42M46 28v42M20 49h26" fill="none" stroke="#0c3b2a" stroke-width="12"/>
+  <path d="M94 36H78q-10 0-10 10v7q0 11 10 11h18" fill="none" stroke="#e2231a" stroke-width="12"/>
+  <path d="M68 46v7M80 64h7" fill="none" stroke="#1d1d22" stroke-width="12"/>
+  <rect x="86" y="26" width="19" height="18" rx="4" fill="#e2231a"/><circle cx="96" cy="32" r="3.6" fill="#fff"/><circle cx="97" cy="32" r="1.8" fill="#1d1d22"/>
+  <path d="M105 39h5m4-3-4 3 4 3" fill="none" stroke="#1d1d22" stroke-width="2"/>
+ </svg>
+ <span>Hayes Coates<small>Games Co</small></span>
 </div>
 <section class="panel" id="menu"><div class="in"><div>
  <h1 id="mt">Brickfang</h1>
@@ -219,7 +234,7 @@ function panel(title,text,btn){$('mt').textContent=title;$('mp').textContent=tex
 function over(){state='over';for(let i=0;i<Math.min(shown,30);i++){const p=at(i*SP+1);burst(p[0],1,p[1],[bands[i%5]],6,8)}segs.forEach(s=>s.visible=false);headG.visible=false;baron.position.y=0;keys.clear();drag=null;
  [330,262,208,165].forEach((f,i)=>tone(f,f*.97,.3,.3,'triangle',i*.18));setTimeout(()=>state=='over'&&panel('Snake in pieces','The Baron walks home from village '+level+' with '+score.toLocaleString()+' points. The villagers are already rebuilding.','Rebuild the snake'),1100)}
 function begin(s={}){Object.assign(head,{x:0,z:-22,h:0});camH=0;resetTrail();len=shown=s.len||8;score=s.score||0;boost=1;charge=s.charge||0;hurt=2;combo=next=0;alt=climb=dragon=eggT=0;skin(0);headG.visible=true;village(s.level||1);play()}
-function play(){state='play';$('menu').hidden=true;$('hud').hidden=false;document.activeElement?.blur();audio()}
+function play(){state='play';$('menu').hidden=$('logo').hidden=true;$('hud').hidden=false;document.activeElement?.blur();audio()}
 function pause(){if(state!='play')return;state='pause';keys.clear();drag=null;held=trigger=false;panel('Rampage paused','The villagers are using the time to pick up their hats.','Back to it')}
 $('play').onclick=()=>state=='pause'?play():begin();
 
@@ -290,7 +305,7 @@ function pose(dt){
  if(waveT<1){waveT+=dt*1.6;wave.visible=waveT<1;const s=2+waveT*24;wave.scale.set(s,s*.6,s);wave.material.opacity=1-waveT}
  for(let i=0;i<DN;i++){const b=bits[i];if(b.t<=0)continue;b.t-=dt;b.v.y-=26*dt;b.p.addScaledVector(b.v,dt);b.r+=b.w*dt;if(b.p.y<.25&&b.v.y<0){b.p.y=.25;b.v.y*=-.4;b.v.x*=.6;b.v.z*=.6;b.w*=.5}const s=b.t<=0?0:b.s*Math.min(1,b.t*2);debris.setMatrixAt(i,M4.compose(b.p,Q.setFromEuler(E.set(b.r,b.r*.7,0)),S.set(s,s,s)))}debris.instanceMatrix.needsUpdate=true;
  const tall=cam.aspect<.8?1.3:1;
- if(state=='menu'){const a=clock*(calm?0:.12)+.55;cpos.set(head.x+Math.sin(a)*11.5*tall,5.6,head.z+Math.cos(a)*11.5*tall);cam.position.copy(cpos);cam.lookAt(head.x,2.1,head.z-1.5)}
+ if(state=='menu'){const a=clock*(calm?0:.12)+.55;cpos.set(head.x+Math.sin(a)*11.5*tall,5.6,head.z+Math.cos(a)*11.5*tall);cam.position.copy(cpos);cam.lookAt(head.x,innerWidth<=560?5.2:2.1,head.z-1.5)}
  else{camH+=(head.h-camH)*Math.min(1,dt*4);const d=(14+Math.min(len,50)*.09)*tall,hgt=(8.8+Math.min(len,50)*.08)*tall;cpos.set(head.x-Math.sin(camH)*d,hgt+alt*.8,head.z-Math.cos(camH)*d);cam.position.lerp(cpos,Math.min(1,dt*9));shake=Math.max(0,shake-dt*2.5);
   if(!calm&&shake)cam.position.add(V.set(R(.5,-.5)*shake,R(.5,-.5)*shake,0));look.set(head.x+Math.sin(camH)*7,1+alt*.65,head.z+Math.cos(camH)*7);cam.lookAt(look)}
  const f=lunging&&state=='play'&&!calm?66:58;if(Math.abs(cam.fov-f)>.05){cam.fov+=(f-cam.fov)*Math.min(1,dt*6);cam.updateProjectionMatrix()}
