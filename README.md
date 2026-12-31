@@ -17,3 +17,7 @@ Open `index.html` in a modern browser with WebGL. There is nothing to install or
 ## Code
 
 Everything is in `index.html`: styles, models, sound and game logic. All models are built from coloured boxes and cylinders in code, and all sound is synthesised.
+
+## Logo
+
+The `logo` folder has the Hayes Coates Games Co logo for use in other games: the full logo and an icon-only version, each as an SVG (scales to any size) and a PNG with a transparent background.

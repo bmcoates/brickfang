@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brickfang jungle rampage</title>
-<meta name="claude:search" content="A 3D arcade action game in a toy-brick jungle. The player steers a giant brick snake ridden by the villain Baron Gongrave, gobbling villagers and panthers, smashing huts and dodging coconuts to grow longer. Eating a dragon egg turns the snake into a flying dragon that raids treehouses and shoots fireballs. Bright plastic greens with a red, yellow and black snake. Similar in genre to snake games and comic monster rampage games. The start screen shows the Hayes Coates Games Co logo.">
+<meta name="claude:search" content="A 3D arcade action game in a toy-brick jungle. The player steers a giant brick snake ridden by the villain Baron Gongrave, gobbling villagers and panthers, smashing huts and dodging coconuts to grow longer. Eating a dragon egg turns the snake into a flying dragon that raids treehouses and shoots fireballs. Bright plastic greens with a red, yellow and black snake. Similar in genre to snake games and comic monster rampage games. The start and game over screens show the Hayes Coates Games Co logo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Titan+One&display=swap">
 <style>
 :root{--ink:#fff8e1;--deep:#0c3b2a;--red:#e2231a;--sun:#ffd21f;--plum:#5b2168}
@@ -232,7 +232,7 @@ const tailPos=()=>{const p=at(len*SP);return[p[0],1+p[2],p[1]]};
 function checkClear(){if(!folks.length&&!huts.length&&!perches.length&&next<=0){next=2.6;points(200*level);banner('Village flattened','Bonus '+200*level);[262,330,392,523].forEach((f,i)=>tone(f,f,.25,.25,'triangle',i*.11))}}
 function panel(title,text,btn){$('mt').textContent=title;$('mp').textContent=text;$('play').textContent=btn;$('best').textContent=best?'Best '+best.toLocaleString():'';$('menu').hidden=false;$('play').focus({preventScroll:true})}
 function over(){state='over';for(let i=0;i<Math.min(shown,30);i++){const p=at(i*SP+1);burst(p[0],1,p[1],[bands[i%5]],6,8)}segs.forEach(s=>s.visible=false);headG.visible=false;baron.position.y=0;keys.clear();drag=null;
- [330,262,208,165].forEach((f,i)=>tone(f,f*.97,.3,.3,'triangle',i*.18));setTimeout(()=>state=='over'&&panel('Snake in pieces','The Baron walks home from village '+level+' with '+score.toLocaleString()+' points. The villagers are already rebuilding.','Rebuild the snake'),1100)}
+ [330,262,208,165].forEach((f,i)=>tone(f,f*.97,.3,.3,'triangle',i*.18));setTimeout(()=>{if(state!='over')return;$('hud').hidden=true;$('logo').hidden=false;panel('Snake in pieces','The Baron walks home from village '+level+' with '+score.toLocaleString()+' points. The villagers are already rebuilding.','Rebuild the snake')},1100)}
 function begin(s={}){Object.assign(head,{x:0,z:-22,h:0});camH=0;resetTrail();len=shown=s.len||8;score=s.score||0;boost=1;charge=s.charge||0;hurt=2;combo=next=0;alt=climb=dragon=eggT=0;skin(0);headG.visible=true;village(s.level||1);play()}
 function play(){state='play';$('menu').hidden=$('logo').hidden=true;$('hud').hidden=false;document.activeElement?.blur();audio()}
 function pause(){if(state!='play')return;state='pause';keys.clear();drag=null;held=trigger=false;panel('Rampage paused','The villagers are using the time to pick up their hats.','Back to it')}
